@@ -18,6 +18,8 @@ npm run dev        # http://localhost:3000
 npm run build      # static site in ./out
 ```
 
+`npm test` builds the site and checks it in headless Chromium against the rules in `PROMPT.md` (one h1, 44px touch targets, no horizontal scroll from 320px, keyboard tabs, reduced motion, no-JavaScript fallback). It needs a Chromium; set `CHROME` to its path if it isn't the Playwright default.
+
 ## Deploy
 
 **Vercel:** import the repo; framework preset Next.js; no settings needed.

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out"
+    "start": "npx serve out",
+    "test": "next build && node --test \"tests/*.test.mjs\""
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",

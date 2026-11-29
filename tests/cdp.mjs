@@ -3,11 +3,9 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir, homedir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const CHROME = process.env.CHROME || join(homedir(),
   '.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell');
-const PAGE_URL = pathToFileURL(fileURLToPath(new URL('../index.html', import.meta.url))).href;
 
 const KEYS = {
   Tab: { code: 'Tab', keyCode: 9 },
@@ -33,7 +31,8 @@ function launch() {
   return { proc, dataDir, ws };
 }
 
-export async function openPage({ width = 1280, height = 900, js = true, reducedMotion = false } = {}) {
+export async function openPage({ url, width = 1280, height = 900, js = true, reducedMotion = false } = {}) {
+  if (!url) throw new Error('openPage needs a url');
   const { proc, dataDir, ws: wsUrl } = launch();
   const sock = new WebSocket(await wsUrl);
   await new Promise((r, j) => { sock.onopen = r; sock.onerror = j; });
@@ -64,7 +63,7 @@ export async function openPage({ width = 1280, height = 900, js = true, reducedM
   if (!js) await s('Emulation.setScriptExecutionDisabled', { value: true });
   if (reducedMotion) await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   const loaded = new Promise((r) => listeners.push((m) => m.sessionId === sessionId && m.method === 'Page.loadEventFired' && r()));
-  await s('Page.navigate', { url: PAGE_URL });
+  await s('Page.navigate', { url });
   await loaded;
 
   return {
