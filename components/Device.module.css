@@ -1,0 +1,70 @@
+.device { width: 100%; max-width: 360px; margin: 0 auto; filter: drop-shadow(0 40px 60px rgba(10, 20, 22, 0.22)); }
+.bezel {
+  position: relative; aspect-ratio: 9 / 17.5; border-radius: 48px; padding: 12px;
+  background: linear-gradient(160deg, #26353a, #0a1416 40%); box-shadow: inset 0 0 0 1.5px #3b4b50, inset 0 0 0 4px #0a1416;
+}
+.camera { position: absolute; top: 22px; left: 50%; width: 84px; height: 22px; margin-left: -42px; border-radius: 99px; background: #050a0b; z-index: 2; }
+.screen {
+  position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: var(--bg);
+  padding: 56px 14px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px;
+}
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 4px; }
+.app { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+.where { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+
+.k { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.02em; }
+.request { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-1); }
+.typed { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.draftBtn {
+  align-self: flex-start; margin-top: 4px; padding: 7px 12px; border-radius: 99px; background: var(--ink); color: var(--on-ink);
+  font-size: 12px; font-weight: 600; transition: background-color .4s, color .4s;
+}
+.done { background: var(--verdigris-soft); color: var(--verdigris); }
+
+.order {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--shadow-2); opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-expo), transform .6s var(--ease-expo);
+}
+.order.on { opacity: 1; transform: none; }
+.orderHead { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.machine { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+.bay { font-size: 11px; color: var(--muted); }
+
+.causes { display: flex; flex-direction: column; gap: 6px; }
+.causes li {
+  display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; background: var(--surface-2);
+  opacity: 0; transform: translateX(-8px); transition: opacity .5s var(--ease-expo), transform .5s var(--ease-expo), background-color .4s;
+}
+.causes li.on { opacity: 1; transform: none; }
+.causes .flagRow { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.cause { flex: 1; min-width: 0; font-weight: 500; line-height: 1.25; }
+.tick {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--line); color: transparent; transition: background-color .4s, color .4s;
+}
+.tick.on { background: var(--verdigris); color: #fff; }
+.tick.flag.on { background: var(--saffron-bright); color: var(--ink); }
+.swap { display: inline-grid; }
+.swap > span { grid-area: 1 / 1; transition: opacity .3s; }
+.swap > span:last-child { opacity: 0; }
+.swap.on > span:first-child { opacity: 0; }
+.swap.on > span:last-child { opacity: 1; }
+
+.lockout {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--saffron-soft); color: #6b4100;
+  font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(6px); transition: opacity .5s .2s, transform .5s .2s var(--ease-expo);
+}
+.lockout.on { opacity: 1; transform: none; }
+
+.sign {
+  margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; border-radius: 16px;
+  background: var(--ink); color: var(--on-ink); opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease-expo), transform .6s var(--ease-expo);
+}
+.sign .k { color: var(--on-ink-muted); }
+.sign.on { opacity: 1; transform: none; }
+.signed { font-weight: 600; font-size: 13px; }
+
+@media (max-width: 420px) {
+  .device { max-width: 320px; }
+  .screen { font-size: 12px; }
+}

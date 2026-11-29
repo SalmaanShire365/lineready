@@ -1,0 +1,29 @@
+.sec { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.copy { display: flex; flex-direction: column; }
+.points { display: flex; flex-direction: column; border-left: 2px solid var(--line); }
+.points li { display: flex; gap: 18px; padding: 22px 0 22px 26px; position: relative; }
+.points li::before { content: ""; position: absolute; left: -2px; top: 26px; width: 2px; height: 28px; background: var(--saffron); }
+.points p { color: var(--muted); margin-top: 6px; }
+.n { font-family: var(--mono); font-size: 13px; color: var(--saffron); padding-top: 4px; }
+.stick { position: sticky; top: calc(var(--nav-h) + 32px); }
+.receipt { padding: 20px; box-shadow: var(--shadow-3); display: flex; flex-direction: column; gap: 14px; }
+.k { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.rHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.claim { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; }
+.source { padding: 16px; border-radius: 12px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px; }
+.doc { font-weight: 600; font-size: 15px; }
+.quote { margin: 6px 0 0; padding-left: 14px; border-left: 2px solid var(--verdigris); font-size: 15px; color: var(--ink-2); }
+.quote mark { background: var(--verdigris-soft); color: var(--ink); padding: 1px 3px; border-radius: 3px; }
+.rows { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; flex-wrap: wrap; }
+.row > span:nth-child(2) { flex: 1; min-width: 120px; }
+.ic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--verdigris); color: #fff; flex: none; }
+.flag .ic, .lock .ic { background: var(--saffron-bright); color: var(--ink); }
+.flag { border-style: dashed; border-color: var(--line-strong); }
+.foot { font-size: 12px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .stick { position: relative; top: 0; }
+}

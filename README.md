@@ -1,44 +1,51 @@
-# LineReady website
+# LineReady website (Next.js)
 
-A single-page marketing site. Plain HTML, CSS and JavaScript: no build step, no dependencies.
+Single-page marketing site for LineReady.
 
-## Files
+## Stack
 
-- `index.html`: the page
-- `styles.css`: design tokens and layout
-- `main.js`: role tabs (keyboard accessible) and the compare bars
-- `favicon.svg`: logo mark
-- `PROMPT.md`: the full build spec, to regenerate or change the site with Claude Code
+- **Next.js 16** (App Router, Turbopack), TypeScript, static export (`output: 'export'`)
+- **CSS Modules** per component, plus design tokens in `app/globals.css`
+- **Fonts:** Bricolage Grotesque (headings, 800), Instrument Sans (body), IBM Plex Mono (small labels), self-hosted through Fontsource
+- **Lenis** smooth scrolling, **GSAP + ScrollTrigger** for word-by-word heading reveals and rise-in on scroll, magnetic buttons
+- No analytics, no trackers, no backend. The walkthrough form opens the visitor's email app with a pre-filled message.
 
-## Preview locally
-
-Open `index.html` in a browser, or run a small server from this folder:
+## Run it
 
 ```
-python -m http.server 8000
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in ./out
 ```
-
-then visit http://localhost:8000.
-
-## Run the checks
-
-The `tests/` folder checks the page against `PROMPT.md` (links, headings, copy rules, keyboard tabs, no-JavaScript fallback, layout from 320px to 1600px). It needs Node 22 and a headless Chromium; set `CHROME` to its path if it isn't the Playwright default.
-
-```
-node --test 'tests/*.test.mjs'
-```
-
-The tests are for development only; the site itself still has no build step or dependencies.
 
 ## Deploy
 
-**GitHub Pages:** push this folder to a repo, then Settings → Pages → Deploy from branch → `main` / root.
+**Vercel:** import the repo; framework preset Next.js; no settings needed.
+**Netlify or GitHub Pages:** run `npm run build` and publish the `out` folder.
 
-**Netlify:** drag this folder onto app.netlify.com/drop.
+Point lineready.ai at the host when you buy it.
 
-To use a custom domain later (for example lineready.ai), add it in the host's domain settings and point the domain's DNS records at the host.
+## Where things are
 
-## Before sharing
+| File | What it is |
+|---|---|
+| `app/page.tsx` | Section order |
+| `app/globals.css` | Colors, type scale, buttons, chips, motion hooks |
+| `components/Nav.tsx` | Glass pill nav that turns into a dark island showing the current section |
+| `components/Hero.tsx` + `Device.tsx` | Headline and the shop-tablet work order that plays on load |
+| `components/Marquee.tsx` | Two scrolling rows of sample requests |
+| `components/Problem.tsx` | Shared-drive search card with two tabs |
+| `components/How.tsx` | Four steps beside a sticky tablet that changes with scroll |
+| `components/Proof.tsx` | "Every line has a receipt" source card |
+| `components/Sections.tsx` | Two ways, plant types + CMMS, on site + won't do, pilot |
+| `components/Roles.tsx` | Accessible role tabs (arrow keys, Home, End) |
+| `components/Join.tsx` | Dark walkthrough band with form, and the footer |
+| `components/Motion.tsx` | Lenis + GSAP setup; disabled when reduced motion is on |
 
-- The page lists a personal email and phone number in the contact section.
-- Claims are kept to what the product is designed to do. Update the "Stays on site" and roles copy as features are proven.
+## Editing copy
+
+All wording lives in the component files as plain text or small arrays at the top of each file. Machine names, manual text and work order numbers on the page are samples and are labelled as such.
+
+## Accessibility
+
+Skip link, visible focus rings, keyboard tabs (WAI-ARIA pattern), labelled form fields, `prefers-reduced-motion` turns off smooth scroll, reveals, the marquee and the tablet animation. Content is visible without JavaScript.

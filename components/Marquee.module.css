@@ -1,0 +1,21 @@
+.wrap { padding: 8px 0 clamp(64px, 8vw, 104px); display: flex; flex-direction: column; gap: 12px; }
+.cap { text-align: center; padding: 0 24px 12px; }
+.row {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.track { display: flex; gap: 12px; width: max-content; animation: slide 60s linear infinite; }
+.reverse { animation-direction: reverse; animation-duration: 70s; }
+.row:hover .track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(calc(-50% - 6px)); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+
+.card {
+  width: 280px; flex: none; display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+  padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-1);
+}
+.top { display: flex; justify-content: space-between; width: 100%; gap: 8px; }
+.machine { font-weight: 600; font-size: 14px; }
+.line { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.text { font-size: 14px; color: var(--ink-2); line-height: 1.35; }
