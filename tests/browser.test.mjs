@@ -104,3 +104,17 @@ test('every h3 is Barlow 600 at 20–24px', () => withPage({}, async (p) => {
     assert.match(h.family, /^"?Barlow"?,/, h.t);
   }
 }));
+
+for (const [width, pad] of [[320, '20px'], [599, '20px'], [600, '32px'], [700, '32px'], [1280, '32px']]) {
+  test(`side gutter is ${pad} at ${width}px`, () => withPage({ width }, async (p) => {
+    assert.equal(await p.eval(`getComputedStyle(document.querySelector('.wrap')).paddingLeft`), pad);
+  }));
+}
+
+test('touch targets are at least 44px tall on a phone', () => withPage({ width: 375 }, async (p) => {
+  const small = await p.eval(`[...document.querySelectorAll('a, button')]
+    .filter(el => !el.classList.contains('skip') && !el.closest('[aria-hidden="true"]') && el.getClientRects().length)
+    .map(el => ({ t: el.textContent.trim().slice(0, 30), h: el.getBoundingClientRect().height }))
+    .filter(x => x.h < 44)`);
+  assert.deepEqual(small, []);
+}));
