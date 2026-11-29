@@ -11,6 +11,10 @@ after(() => server.close());
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Wait until client code has started (Motion adds .motion, or 1s passes under reduced motion).
+const settle = (p) => p.eval(`new Promise(r => { const t0 = performance.now(); (function w() {
+  if (document.documentElement.classList.contains('motion') || performance.now() - t0 > 1000) r(); else setTimeout(w, 20); })(); })`);
+
 export async function withPage(opts, fn) {
   const page = await openPage({ url: server.url, ...opts });
   try { return await fn(page); } finally { await page.close(); }
@@ -162,3 +166,12 @@ test('problem toggle follows the tabs keyboard pattern', () => withPage({}, asyn
   assert.equal(s.focused, 'Shared drive');
   assert.ok(s.panelText?.includes('Capper_manual_FINAL_v2.pdf'));
 }));
+
+for (const width of [375, 1280]) {
+  test(`compact nav "Book" pill is at least 44px at ${width}px`, () => withPage({ width }, async (p) => {
+    await settle(p);
+    await p.eval(`document.getElementById('roles').scrollIntoView(); new Promise(r => setTimeout(r, 600))`);
+    const h = await p.eval(`document.querySelector('nav[aria-label="Main"] a[href="#contact"]').getBoundingClientRect().height`);
+    assert.ok(h >= 44, `height ${h}`);
+  }));
+}

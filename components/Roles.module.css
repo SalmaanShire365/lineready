@@ -1,6 +1,6 @@
 .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 20px; }
 .tab {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 8px 0 16px; border: 0; border-radius: 99px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 16px; border: 0; border-radius: 99px;
   background: transparent; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; transition: background-color .25s, color .25s;
 }
 .tab:hover { color: var(--ink); }

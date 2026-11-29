@@ -4,7 +4,7 @@
 .panelHead { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .search { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: var(--surface-2); font-size: 14px; color: var(--ink-2); }
 .seg { display: inline-flex; padding: 3px; border-radius: 99px; background: var(--surface-2); }
-.seg button { border: 0; background: transparent; padding: 7px 14px; min-height: 36px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.seg button { border: 0; background: transparent; padding: 7px 14px; min-height: 44px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
 .seg .segOn { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
 .result { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .resultHead { display: flex; justify-content: space-between; padding: 12px 14px; background: var(--surface-2); font-size: 13px; color: var(--muted); }
