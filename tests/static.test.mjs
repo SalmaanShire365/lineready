@@ -74,3 +74,15 @@ test('html tags are balanced', () => {
   assert.deepEqual(problems, []);
   assert.deepEqual(stack, []);
 });
+
+test('hero ticket buttons are decorative', () => {
+  const row = html.match(/<div class="ticket__actions"([^>]*)>([\s\S]*?)<\/div>/);
+  assert.ok(row, 'ticket__actions row');
+  assert.match(row[1], /aria-hidden="true"/);
+  const buttons = [...row[2].matchAll(/<button([^>]*)>([^<]*)<\/button>/g)];
+  assert.deepEqual(buttons.map((b) => b[2]), ['Approve', 'Send back']);
+  for (const [, attrs] of buttons) {
+    assert.match(attrs, /type="button"/);
+    assert.match(attrs, /tabindex="-1"/);
+  }
+});

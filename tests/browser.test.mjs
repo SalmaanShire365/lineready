@@ -75,3 +75,11 @@ test('visible focus ring: 3px stamp outline, 3px offset', () => withPage({}, asy
   const r = await p.eval(`(() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.outlineColor]; })()`);
   assert.deepEqual(r, ['solid', '3px', '3px', 'rgb(31, 78, 140)']);
 }));
+
+test('keyboard focus never lands inside the hero ticket', () => withPage({}, async (p) => {
+  for (let i = 0; i < 12; i++) {
+    await p.key('Tab');
+    const inTicket = await p.eval(`!!document.activeElement.closest('.ticket')`);
+    assert.equal(inTicket, false, `tab ${i + 1}`);
+  }
+}));

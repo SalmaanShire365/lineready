@@ -122,11 +122,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .lockout { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: var(--tag-soft); border-radius: 4px; font-size: 15px; margin-bottom: 22px; }
 .lockout svg { flex: none; }
 .ticket__actions { display: flex; gap: 10px; }
-.ticket__actions span {
-  flex: 1; text-align: center; font-weight: 600; font-size: 16px; padding: 12px; border-radius: 4px;
-  border: 2px solid var(--ink);
+.ticket__actions button {
+  flex: 1; text-align: center; font: inherit; font-weight: 600; font-size: 16px; padding: 12px; border-radius: 4px;
+  border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: default;
 }
-.ticket__actions span:first-child { background: var(--ink); color: #fff; }
+.ticket__actions button:first-child { background: var(--ink); color: #fff; }
 .stamp {
   position: absolute; right: 22px; top: 92px; border: 3px solid var(--stamp); color: var(--stamp);
   border-radius: 6px; padding: 4px 10px; font-family: var(--display); font-weight: 700; font-size: 20px;
