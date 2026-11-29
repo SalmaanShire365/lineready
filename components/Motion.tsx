@@ -22,6 +22,16 @@ export default function Motion() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Arriving on a link like /#contact: the browser's own jump to the section
+    // runs as a CSS smooth scroll, which starting Lenis cuts short near the top.
+    // Redo the jump once Lenis is in charge (Lenis applies the page's scroll-padding-top itself).
+    const jumpToHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (target) lenis.scrollTo(target, { immediate: true });
+    };
+    jumpToHash();
+
     // Split headings into words (wrapped so each word slides up from a mask).
     document.querySelectorAll<HTMLElement>('[data-words]').forEach((el) => {
       if (el.dataset.split) return;
@@ -79,7 +89,12 @@ export default function Motion() {
       return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
     });
 
-    const refresh = () => ScrollTrigger.refresh();
+    // Fonts arriving can move the section; follow it unless the visitor has scrolled since.
+    const arrivedAt = lenis.scroll;
+    const refresh = () => {
+      ScrollTrigger.refresh();
+      if (Math.abs(lenis.scroll - arrivedAt) < 2) jumpToHash();
+    };
     document.fonts?.ready.then(refresh);
 
     return () => {

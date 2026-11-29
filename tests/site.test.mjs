@@ -16,7 +16,8 @@ const settle = (p) => p.eval(`new Promise(r => { const t0 = performance.now(); (
   if (document.documentElement.classList.contains('motion') || performance.now() - t0 > 1000) r(); else setTimeout(w, 20); })(); })`);
 
 export async function withPage(opts, fn) {
-  const page = await openPage({ url: server.url, ...opts });
+  const { hash = '', ...rest } = opts;
+  const page = await openPage({ url: server.url + hash, ...rest });
   try { return await fn(page); } finally { await page.close(); }
 }
 
@@ -173,5 +174,13 @@ for (const width of [375, 1280]) {
     await p.eval(`document.getElementById('roles').scrollIntoView(); new Promise(r => setTimeout(r, 600))`);
     const h = await p.eval(`document.querySelector('nav[aria-label="Main"] a[href="#contact"]').getBoundingClientRect().height`);
     assert.ok(h >= 44, `height ${h}`);
+  }));
+}
+
+for (const width of [375, 1280]) {
+  test(`a link to #contact lands on the walkthrough section at ${width}px`, () => withPage({ width, hash: '#contact' }, async (p) => {
+    await sleep(1500);
+    const top = await p.eval(`Math.round(document.getElementById('contact').getBoundingClientRect().top)`);
+    assert.ok(top >= 0 && top <= 150, `#contact top is ${top}px from the viewport top`);
   }));
 }
