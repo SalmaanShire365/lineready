@@ -205,6 +205,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 /* Roles */
 .roles { padding-top: 104px; padding-bottom: 88px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 28px; }
+.tabs[hidden] { display: none; }
 .tab {
   font: inherit; font-weight: 600; font-size: 17px; min-height: 48px; padding: 12px 20px;
   border-radius: 4px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;

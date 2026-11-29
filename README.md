@@ -20,6 +20,16 @@ python -m http.server 8000
 
 then visit http://localhost:8000.
 
+## Run the checks
+
+The `tests/` folder checks the page against `PROMPT.md` (links, headings, copy rules, keyboard tabs, no-JavaScript fallback, layout from 320px to 1600px). It needs Node 22 and a headless Chromium; set `CHROME` to its path if it isn't the Playwright default.
+
+```
+node --test 'tests/*.test.mjs'
+```
+
+The tests are for development only; the site itself still has no build step or dependencies.
+
 ## Deploy
 
 **GitHub Pages:** push this folder to a repo, then Settings → Pages → Deploy from branch → `main` / root.
