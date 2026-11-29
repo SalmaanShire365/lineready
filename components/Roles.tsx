@@ -54,7 +54,6 @@ const ROLES = [
 export default function Roles() {
   const [i, setI] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const r = ROLES[i];
 
   const onKey = (e: KeyboardEvent, idx: number) => {
     const n = ROLES.length;
@@ -82,24 +81,26 @@ export default function Roles() {
           ))}
         </div>
 
-        <div className={s.panel} id={`panel-${r.id}`} role="tabpanel" aria-labelledby={`tab-${r.id}`} key={r.id}>
-          <div className={s.dark}>
-            <p className={s.kicker}>{r.kicker}</p>
-            <h3 className={s.title}>{r.title}</h3>
-            <p className={s.body}>{r.body}</p>
-            <div className={s.meta}>
-              <div><p className={s.metaK}>Sees first</p><p className={s.metaV}>{r.seesFirst}</p></div>
+        {ROLES.map((ro, idx) => (
+          <div key={ro.id} className={s.panel} id={`panel-${ro.id}`} role="tabpanel" aria-labelledby={`tab-${ro.id}`} hidden={i !== idx}>
+            <div className={s.dark}>
+              <p className={s.kicker}>{ro.kicker}</p>
+              <h3 className={s.title}>{ro.title}</h3>
+              <p className={s.body}>{ro.body}</p>
+              <div className={s.meta}>
+                <div><p className={s.metaK}>Sees first</p><p className={s.metaV}>{ro.seesFirst}</p></div>
+              </div>
             </div>
+            <ul className={s.items}>
+              {ro.items.map((it) => (
+                <li key={it.t}>
+                  <span className={s.ic}><Check size={13} /></span>
+                  <div><h4>{it.t}</h4><p>{it.d}</p></div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className={s.items}>
-            {r.items.map((it) => (
-              <li key={it.t}>
-                <span className={s.ic}><Check size={13} /></span>
-                <div><h4>{it.t}</h4><p>{it.d}</p></div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        ))}
       </div>
     </section>
   );

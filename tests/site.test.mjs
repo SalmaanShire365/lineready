@@ -96,7 +96,7 @@ test('role tabs control panels that exist', () => withPage({}, async (p) => {
   const r = await p.eval(`[...document.querySelectorAll('[role=tablist]')].map(list => ({
     list: list.getAttribute('aria-label'),
     missing: [...list.querySelectorAll('[role=tab]')].map(t => t.getAttribute('aria-controls')).filter(id => document.getElementById(id || '')?.getAttribute('role') !== 'tabpanel'),
-    visible: [...list.querySelectorAll('[role=tab]')].map(t => document.getElementById(t.getAttribute('aria-controls') || '')).filter(el => el && !el.hidden && getComputedStyle(el).display !== 'none').length,
+    visible: [...list.querySelectorAll('[role=tab]')].map(t => document.getElementById(t.getAttribute('aria-controls') || '')).filter(el => el && el.getClientRects().length > 0).length,
   }))`);
   for (const l of r) {
     assert.deepEqual(l.missing, [], l.list);
@@ -134,4 +134,31 @@ test('visible focus ring', () => withPage({}, async (p) => {
   assert.equal(r.tag, 'A');
   assert.notEqual(r.style, 'none');
   assert.notEqual(r.width, '0px');
+}));
+
+test('problem toggle follows the tabs keyboard pattern', () => withPage({}, async (p) => {
+  const state = () => p.eval(`(() => {
+    const tabs = [...document.querySelectorAll('[aria-label="Where to look"] [role=tab]')];
+    const sel = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+    const panel = sel && document.getElementById(sel.getAttribute('aria-controls') || '');
+    return {
+      selected: sel?.textContent, focused: document.activeElement.textContent,
+      zero: tabs.filter(t => t.tabIndex === 0).map(t => t.textContent),
+      panelText: panel ? panel.textContent : null,
+    };
+  })()`);
+  await p.eval(`[...document.querySelectorAll('[aria-label="Where to look"] [role=tab]')][0].focus()`);
+  await p.key('ArrowRight');
+  await sleep(50);
+  let s = await state();
+  assert.equal(s.selected, 'Past work orders');
+  assert.equal(s.focused, 'Past work orders');
+  assert.deepEqual(s.zero, ['Past work orders']);
+  assert.ok(s.panelText?.includes('WO-26-0056  Star wheel replaced'), 'panel shows past work orders');
+  await p.key('ArrowLeft');
+  await sleep(50);
+  s = await state();
+  assert.equal(s.selected, 'Shared drive');
+  assert.equal(s.focused, 'Shared drive');
+  assert.ok(s.panelText?.includes('Capper_manual_FINAL_v2.pdf'));
 }));

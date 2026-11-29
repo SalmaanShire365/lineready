@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, KeyboardEvent } from 'react';
 import s from './Problem.module.css';
 import { Doc, Search } from './icons';
 
@@ -33,7 +33,13 @@ type Key = keyof typeof TABS;
 
 export default function Problem() {
   const [tab, setTab] = useState<Key>('files');
-  const t = TABS[tab];
+  const keys = Object.keys(TABS) as Key[];
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (e: KeyboardEvent, idx: number) => {
+    const n = keys.length;
+    const map: Record<string, number> = { ArrowRight: (idx + 1) % n, ArrowLeft: (idx - 1 + n) % n, Home: 0, End: n - 1 };
+    if (e.key in map) { e.preventDefault(); setTab(keys[map[e.key]]); refs.current[map[e.key]]?.focus(); }
+  };
   return (
     <section id="problem" className="section">
       <div className={`wrap ${s.grid}`}>
@@ -49,25 +55,31 @@ export default function Problem() {
           <div className={s.panelHead}>
             <div className={s.search}><Search size={15} /> capper jam line 3</div>
             <div className={s.seg} role="tablist" aria-label="Where to look">
-              {(Object.keys(TABS) as Key[]).map((k) => (
-                <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? s.segOn : ''} onClick={() => setTab(k)}>
+              {keys.map((k, idx) => (
+                <button
+                  key={k} ref={(el) => { refs.current[idx] = el; }} type="button" role="tab"
+                  id={`ptab-${k}`} aria-controls={`ppanel-${k}`} aria-selected={tab === k} tabIndex={tab === k ? 0 : -1}
+                  className={tab === k ? s.segOn : ''} onClick={() => setTab(k)} onKeyDown={(e) => onKey(e, idx)}
+                >
                   {TABS[k].label}
                 </button>
               ))}
             </div>
           </div>
-          <div className={s.result} role="tabpanel">
-            <div className={s.resultHead}><span>{t.label}</span><b>{t.count}</b></div>
-            <ul className={s.list}>
-              {t.rows.map((r) => (
-                <li key={r.name} className={r.note === 'The useful one' ? s.good : ''}>
-                  <span className={s.icon}><Doc size={16} /></span>
-                  <span className={s.name}>{r.name}</span>
-                  <span className={s.note}>{r.note}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {keys.map((k) => (
+            <div key={k} className={s.result} id={`ppanel-${k}`} role="tabpanel" aria-labelledby={`ptab-${k}`} hidden={tab !== k}>
+              <div className={s.resultHead}><span>{TABS[k].label}</span><b>{TABS[k].count}</b></div>
+              <ul className={s.list}>
+                {TABS[k].rows.map((r) => (
+                  <li key={r.name} className={r.note === 'The useful one' ? s.good : ''}>
+                    <span className={s.icon}><Doc size={16} /></span>
+                    <span className={s.name}>{r.name}</span>
+                    <span className={s.note}>{r.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <p className={s.foot}>Sample search. One useful result, buried.</p>
         </div>
       </div>
