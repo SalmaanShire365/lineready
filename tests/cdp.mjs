@@ -84,7 +84,9 @@ export async function openPage({ width = 1280, height = 900, js = true, reducedM
       sock.close();
       proc.kill('SIGKILL');
       await new Promise((r) => proc.once('exit', r));
-      rmSync(dataDir, { recursive: true, force: true });
+      // Chrome's helper processes can still be writing the profile after the
+      // main process exits; retry, and never fail a test over temp cleanup.
+      try { rmSync(dataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 }); } catch {}
     },
   };
 }

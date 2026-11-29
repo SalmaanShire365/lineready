@@ -156,7 +156,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 /* Dark band */
 .band { background: var(--ink); color: #fff; }
 .band .wrap { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 88px; padding-bottom: 88px; }
-.band h2 { flex: 1 1 420px; font-family: var(--display); font-weight: 600; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 16ch; }
+.band h2 { flex: 1 1 420px; font-family: var(--display); font-weight: 600; font-size: clamp(40px, 4.5vw, 60px); line-height: 1; max-width: 16ch; }
 .band__text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 22px; color: var(--band-text); max-width: 34em; }
 
 /* Compare */
@@ -219,7 +219,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .panel__copy { flex: 1 1 340px; }
 .panel__role { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
 .js .panel__role { display: none; }
-.panel h3 { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 1.05; margin-bottom: 14px; }
+.panel h3 { font-family: var(--body); font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 14px; }
 .panel__copy p { color: var(--ink-2); }
 .checks { flex: 1 1 380px; display: flex; flex-direction: column; }
 .checks li { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule-2); }
@@ -270,7 +270,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .contact { background: var(--tag); }
 .contact .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; padding-top: 96px; padding-bottom: 96px; }
 .contact__copy { flex: 1 1 520px; }
-.contact h2 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 5.5vw, 76px); line-height: .98; max-width: 14ch; margin-bottom: 18px; }
+.contact h2 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 4.5vw, 60px); line-height: 1; max-width: 14ch; margin-bottom: 18px; }
 .contact__copy p { font-size: 20px; max-width: 30em; }
 .contact__act { flex: 0 1 320px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
 .contact__act .btn { font-size: 20px; padding: 18px 28px; }

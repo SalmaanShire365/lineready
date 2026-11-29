@@ -83,3 +83,24 @@ test('keyboard focus never lands inside the hero ticket', () => withPage({}, asy
     assert.equal(inTicket, false, `tab ${i + 1}`);
   }
 }));
+
+const typeAt = (p, sel) => p.eval(`(() => { const s = getComputedStyle(document.querySelector(${JSON.stringify(sel)})); return { size: parseFloat(s.fontSize), lh: s.lineHeight, weight: s.fontWeight, family: s.fontFamily }; })()`);
+
+for (const [width, h1, h2] of [[1600, 84, 60], [320, 48, 40]]) {
+  test(`type scale at ${width}px: h1 ${h1}px, band and contact h2 ${h2}px`, () => withPage({ width }, async (p) => {
+    assert.equal((await typeAt(p, 'h1')).size, h1);
+    const band = await typeAt(p, '.band h2');
+    assert.deepEqual([band.size, band.lh, band.weight], [h2, `${h2}px`, '600']);
+    const contact = await typeAt(p, '#contact h2');
+    assert.deepEqual([contact.size, contact.lh, contact.weight], [h2, `${h2}px`, '700']);
+  }));
+}
+
+test('every h3 is Barlow 600 at 20–24px', () => withPage({}, async (p) => {
+  const h3s = await p.eval(`[...document.querySelectorAll('h3')].map(h => { const s = getComputedStyle(h); return { t: h.textContent, size: parseFloat(s.fontSize), weight: s.fontWeight, family: s.fontFamily }; })`);
+  for (const h of h3s) {
+    assert.ok(h.size >= 20 && h.size <= 24, `${h.t}: ${h.size}px`);
+    assert.equal(h.weight, '600', h.t);
+    assert.match(h.family, /^"?Barlow"?,/, h.t);
+  }
+}));
