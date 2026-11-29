@@ -26,7 +26,9 @@ export default function Motion() {
     // runs as a CSS smooth scroll, which starting Lenis cuts short near the top.
     // Redo the jump once Lenis is in charge (Lenis applies the page's scroll-padding-top itself).
     const jumpToHash = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      const raw = window.location.hash.slice(1);
+      let id = raw;
+      try { id = decodeURIComponent(raw); } catch { /* malformed escape like #50%off: use it as typed */ }
       const target = id ? document.getElementById(id) : null;
       if (target) lenis.scrollTo(target, { immediate: true });
     };

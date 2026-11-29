@@ -64,6 +64,11 @@
 .sign.on { opacity: 1; transform: none; }
 .signed { font-weight: 600; font-size: 13px; }
 
+/* Narrow screens: let the tablet grow to fit the work order so the signed bar isn't cropped. */
+@media (max-width: 520px) {
+  .bezel { aspect-ratio: auto; }
+  .screen { height: auto; }
+}
 @media (max-width: 420px) {
   .device { max-width: 320px; }
   .screen { font-size: 12px; }

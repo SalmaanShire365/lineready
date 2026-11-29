@@ -204,3 +204,31 @@ test('compact nav keeps focus off hidden controls', () => withPage({}, async (p)
   assert.equal(r.book, 0);
   assert.ok(r.pills.length === 5 && r.pills.every((v) => v === 'hidden'), JSON.stringify(r.pills));
 }));
+
+for (const hash of ['#%', '#50%off']) {
+  test(`a malformed link fragment (${hash}) does not break the page`, () => withPage({ hash }, async (p) => {
+    await settle(p);
+    await sleep(300);
+    assert.equal(await p.eval(`!!document.getElementById('main') && !!document.querySelector('h1')`), true);
+  }));
+}
+
+test('compact nav hides the right CTA from keyboard focus', () => withPage({}, async (p) => {
+  await settle(p);
+  await p.eval(`document.getElementById('roles').scrollIntoView(); new Promise(r => setTimeout(r, 600))`);
+  const vis = await p.eval(`getComputedStyle(document.querySelector('header > a[href="#contact"]')).visibility`);
+  assert.equal(vis, 'hidden');
+}));
+
+for (const width of [320, 375]) {
+  test(`hero tablet shows the signed bar inside its screen at ${width}px`, () => withPage({ width, reducedMotion: true }, async (p) => {
+    await sleep(300);
+    const r = await p.eval(`(() => {
+      const signed = [...document.querySelectorAll('#top p')].find(x => x.textContent === 'Approved after opening 2 sources');
+      const bar = signed.closest('div').parentElement;
+      const screen = bar.parentElement;
+      return { bar: Math.round(bar.getBoundingClientRect().bottom), screen: Math.round(screen.getBoundingClientRect().bottom) };
+    })()`);
+    assert.ok(r.bar <= r.screen, `signed bar bottom ${r.bar} > screen bottom ${r.screen}`);
+  }));
+}
