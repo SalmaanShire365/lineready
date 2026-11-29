@@ -184,3 +184,23 @@ for (const width of [375, 1280]) {
     assert.ok(top >= 0 && top <= 150, `#contact top is ${top}px from the viewport top`);
   }));
 }
+
+for (const [width, label] of [[375, 'Book'], [1280, 'Book a walkthrough']]) {
+  test(`nav CTA reads "${label}" at ${width}px`, () => withPage({ width }, async (p) => {
+    const text = await p.eval(`document.querySelector('header > a[href="#contact"]').innerText.trim()`);
+    assert.equal(text, label);
+  }));
+}
+
+test('compact nav keeps focus off hidden controls', () => withPage({}, async (p) => {
+  await settle(p);
+  const islandBook = `document.querySelector('nav[aria-label="Main"] a[href="#contact"]')`;
+  assert.equal(await p.eval(`${islandBook}.tabIndex`), -1);
+  await p.eval(`document.getElementById('roles').scrollIntoView(); new Promise(r => setTimeout(r, 600))`);
+  const r = await p.eval(`({
+    book: ${islandBook}.tabIndex,
+    pills: [...document.querySelectorAll('nav[aria-label="Main"] a:not([href="#contact"])')].map(a => getComputedStyle(a).visibility),
+  })`);
+  assert.equal(r.book, 0);
+  assert.ok(r.pills.length === 5 && r.pills.every((v) => v === 'hidden'), JSON.stringify(r.pills));
+}));

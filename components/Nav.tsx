@@ -62,7 +62,7 @@ export default function Nav() {
       </nav>
 
       <a href="#contact" className={`btn btn-ink ${s.cta}`} data-magnet>
-        Book a walkthrough <span className="btn-arrow"><Arrow /></span>
+        <span className={s.long}>Book a walkthrough</span><span className={s.short}>Book</span> <span className="btn-arrow"><Arrow /></span>
       </a>
     </header>
   );
